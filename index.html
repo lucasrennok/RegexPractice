@@ -1,62 +1,95 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Alura - Expressões regulares</title>
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="css/bootstrap-theme.css"> 
-</head>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regex Playground — Pratique expressões regulares</title>
+    <meta
+      name="description"
+      content="Playground didático para aprender e testar expressões regulares (regex): destaque ao vivo, grupos, flags, substituição, exemplos e cheatsheet."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>🧩 Regex Playground</h1>
+      <p>
+        Escreva uma expressão regular, veja os resultados <strong>ao vivo</strong>
+        no texto, explore os grupos e aprenda com os exemplos e o cheatsheet.
+      </p>
+    </header>
 
-<body class="container">
-    
-    <h1 class="text-left">Expressões regulares</h1>
-    
-    <form class="form" >
-        
-        <div class="form-group">
-            <label for="target">Target string (alvo)</label>
-            <input type="text" id="target" class="form-control" value="" autocomplete="off" required autofocus placeholder="Digite um target" />        
-        </div>    
-        
-        <div class="form-group">
-            <label for="pattern">Pattern (expressão regular)</label>
-            <input type="text" id="pattern" class="form-control" value="" autocomplete="off" required  placeholder="Digite um pattern"/>
+    <main>
+      <!-- ---------- Playground ---------- -->
+      <section class="card playground">
+        <div class="pattern-row">
+          <span class="slash">/</span>
+          <input
+            type="text"
+            id="pattern"
+            placeholder="sua expressão regular"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+          />
+          <span class="slash">/</span>
+          <div class="flags" id="flags">
+            <label title="global — todas as ocorrências"><input type="checkbox" id="flag-g" checked />g</label>
+            <label title="ignore case — ignora maiúsc./minúsc."><input type="checkbox" id="flag-i" />i</label>
+            <label title="multiline — ^ e $ por linha"><input type="checkbox" id="flag-m" />m</label>
+            <label title="dotall — . também casa quebra de linha"><input type="checkbox" id="flag-s" />s</label>
+            <label title="unicode"><input type="checkbox" id="flag-u" />u</label>
+            <label title="sticky — casa a partir de lastIndex"><input type="checkbox" id="flag-y" />y</label>
+          </div>
         </div>
 
-        <div class="form-group">                
-            <button class="btn btn-primary" onclick="executa(event)">Executar Regex</button>
+        <div id="error" class="error" hidden></div>
+
+        <label class="field-label" for="target">Texto de teste</label>
+        <textarea id="target" rows="6" spellcheck="false" placeholder="Cole ou digite o texto onde a regex vai procurar...">Contato: ana.souza@email.com e tambem suporte@teste.com.br
+Telefone: (19) 99876-5432 — CEP 13000-000
+Data da reunião: 25/11/2026</textarea>
+
+        <label class="field-label">Resultado <span id="matchCount" class="badge">0 matches</span></label>
+        <div id="highlight" class="highlight" aria-live="polite"></div>
+
+        <!-- Substituição -->
+        <div class="replace-row">
+          <label class="field-label" for="replacement">
+            Substituição <small>(use <code>$1</code>, <code>$&lt;nome&gt;</code> para grupos)</small>
+          </label>
+          <input
+            type="text"
+            id="replacement"
+            placeholder="texto de substituição (opcional)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="replaceResult" class="replace-result" hidden></div>
         </div>
 
-        <div class="checkbox">
-            <label><input type="checkbox" id="mostraIndex" value="true" />Mostra índice </label>
-            <label></label>
-            <label><input type="checkbox" id="mostraGrupos" value="true" />Mostra grupos </label>
-        </div>
+        <!-- Lista de grupos / matches -->
+        <div id="matchDetails" class="match-details"></div>
+      </section>
 
-        <div class="form-group">
-            <label for="resultado" id="labelResultados">Matches (resultados)</label>
-            <input type="text" id="resultado" class="form-control" value="" readonly />
-        </div>
+      <!-- ---------- Exemplos ---------- -->
+      <section class="card">
+        <h2>📚 Exemplos para aprender</h2>
+        <p class="muted">Clique em um exemplo para carregar o pattern e um texto de teste.</p>
+        <div class="presets" id="presets"></div>
+      </section>
 
-        <div class="form-group">
-            <label for="resultado" id="labelHighlight">Highlight</label>
-            <div id="highlightText" style="font-size:30px;"></div>
-        </div>
-        
-    </form>
+      <!-- ---------- Cheatsheet ---------- -->
+      <section class="card">
+        <h2>📝 Cheatsheet</h2>
+        <div class="cheatsheet" id="cheatsheet"></div>
+      </section>
+    </main>
 
-    <br />
-    <br />
-    <br />
-    <br />
-
-    <div class="form-group">
-
-      <textarea class="form-control" rows="5" id="comment"></textarea>
-
-    </div>
-   <br />
+    <footer class="footer">
+      <p>Regex Playground · feito para estudar expressões regulares</p>
+    </footer>
 
     <script src="js/regex.js"></script>
-    </body>
+  </body>
 </html>
